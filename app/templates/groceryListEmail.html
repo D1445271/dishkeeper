@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>您的 DishKeeper 智慧採購清單</title>
+  <style>
+    /* ==========================================================================
+       郵件專用內聯樣式相容性設定 (Email-safe inline-like CSS)
+       ========================================================================== */
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, 'Microsoft JhengHei', sans-serif;
+      background-color: #FFFDF9; /* 溫暖燕麥白 */
+      color: #2C3E50;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+    .wrapper {
+      width: 100%;
+      table-layout: fixed;
+      background-color: #FFFDF9;
+      padding: 30px 10px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      border: 1px solid #EADEC9; /* 溫暖麥稈黃邊框 */
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(44, 62, 80, 0.03);
+    }
+    /* 頂部 Header */
+    .header {
+      background-color: #E67E22; /* 南瓜橘 */
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .logo-text {
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .sub-title {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+    /* 郵件內文 */
+    .content {
+      padding: 30px 24px;
+    }
+    .greeting {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #2C3E50;
+    }
+    .intro {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #7F8C8D;
+      margin-bottom: 24px;
+    }
+    /* 膳食計畫小卡 */
+    .plan-box {
+      background-color: #F8F6F2;
+      border-left: 4px solid #E67E22;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    .plan-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #E67E22;
+      margin-top: 0;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .plan-list {
+      font-size: 13px;
+      margin: 0;
+      padding-left: 20px;
+      color: #2C3E50;
+    }
+    .plan-list li {
+      margin-bottom: 6px;
+    }
+    /* 採購分類區域 */
+    .aisle-section {
+      margin-bottom: 28px;
+    }
+    .aisle-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #27AE60; /* 羅勒綠 */
+      border-bottom: 2px solid rgba(39, 174, 96, 0.15);
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    /* 食材項目 */
+    .item-table {
+      width: 100%;
+    }
+    .item-row {
+      border-bottom: 1px solid rgba(234, 222, 201, 0.4);
+    }
+    .item-cell-check {
+      width: 30px;
+      padding: 10px 0;
+      vertical-align: middle;
+    }
+    .item-checkbox {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #27AE60;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .item-cell-text {
+      padding: 10px 0;
+      font-size: 15px;
+      color: #2C3E50;
+      vertical-align: middle;
+    }
+    .item-name {
+      font-weight: 500;
+    }
+    .item-amount {
+      color: #E67E22;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .item-source {
+      font-size: 11px;
+      color: #95A5A6;
+      display: block;
+      margin-top: 2px;
+    }
+    /* 底部按鈕 */
+    .button-container {
+      text-align: center;
+      margin: 30px 0 10px 0;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #27AE60;
+      color: #FFFFFF !important;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 24px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+    }
+    /* 頁尾 */
+    .footer {
+      background-color: #F8F6F2;
+      padding: 24px 20px;
+      text-align: center;
+      border-top: 1px solid #EADEC9;
+      font-size: 11px;
+      color: #95A5A6;
+    }
+    .footer-quote {
+      font-style: italic;
+      margin-bottom: 8px;
+      color: #7F8C8D;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="container">
+      
+      <!-- 郵件頂部 -->
+      <div class="header">
+        <h1 class="logo-text">🥗 DishKeeper</h1>
+        <p class="sub-title">您的智慧家庭採購清單 & 膳食規劃</p>
+      </div>
+
+      <!-- 郵件內容 -->
+      <div class="content">
+        <p class="greeting">親愛的 DishKeeper 主廚，您好！</p>
+        <p class="intro">
+          這是您為本週膳食計畫特別備妥的**智慧合併採買清單**。清單已為您自動加總相同食材並分區歸類，祝您採購順利，烹飪愉快！
+        </p>
+
+        <!-- 膳食計畫小卡 (動態渲染預留) -->
+        <div class="plan-box">
+          <h4 class="plan-title">🗓️ 本週排定食譜</h4>
+          <ul class="plan-list">
+            <!-- 預期動態渲染 -->
+            <li><strong>週一午餐</strong>：極致滑嫩番茄炒蛋</li>
+            <li><strong>週三晚餐</strong>：羅勒青醬松子義大利麵</li>
+            <li><strong>週五晚餐</strong>：熔岩巧克力蛋糕</li>
+          </ul>
+        </div>
+
+        <!-- 採購清單分區 (蔬菜水果) -->
+        <div class="aisle-section">
+          <h3 class="aisle-title">🥦 蔬菜水果區</h3>
+          <table class="item-table">
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">牛番茄</span>
+                <span class="item-amount">2 顆</span>
+                <span class="item-source">來源：極致滑嫩番茄炒蛋</span>
+              </td>
+            </tr>
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">新鮮九層塔/羅勒</span>
+                <span class="item-amount">50 克</span>
+                <span class="item-source">來源：羅勒青醬松子義大利麵</span>
+              </td>
+            </tr>
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">蒜頭</span>
+                <span class="item-amount">3 瓣</span>
+                <span class="item-source">來源：羅勒青醬松子義大利麵</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- 採購清單分區 (肉類海鮮) -->
+        <div class="aisle-section">
+          <h3 class="aisle-title">🥩 肉類海鮮與蛋奶</h3>
+          <table class="item-table">
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">雞蛋</span>
+                <span class="item-amount">5 顆</span>
+                <span class="item-source">來源：極致滑嫩番茄炒蛋、熔岩巧克力蛋糕</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- 採購清單分區 (調味乾貨) -->
+        <div class="aisle-section">
+          <h3 class="aisle-title">🧂 調味乾貨區</h3>
+          <table class="item-table">
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">義大利麵條</span>
+                <span class="item-amount">200 克</span>
+                <span class="item-source">來源：羅勒青醬松子義大利麵</span>
+              </td>
+            </tr>
+            <tr class="item-row">
+              <td class="item-cell-check">
+                <span class="item-checkbox"></span>
+              </td>
+              <td class="item-cell-text">
+                <span class="item-name">黑巧克力 (70%)</span>
+                <span class="item-amount">90 克</span>
+                <span class="item-source">來源：熔岩巧克力蛋糕</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- 開啟 PWA 按鈕 -->
+        <div class="button-container">
+          <a href="http://localhost:8000" class="btn" target="_blank">
+            📲 開啟 DishKeeper 烹飪助手
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 頁尾 -->
+      <div class="footer">
+        <p class="footer-quote">「唯有愛與美食，不可辜負。」— DishKeeper 廚房座右銘</p>
+        <p>此電子郵件由 DishKeeper 系統自動生成。請勿直接回覆。</p>
+        <p>© 2026 DishKeeper Inc. All rights reserved.</p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
